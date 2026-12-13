@@ -1,0 +1,25 @@
+pipeline{
+     agent any
+        Stages{
+           Stage("clone repository")
+           {
+            steps{
+                Checkout sum
+                echo 'code cloned successfully'
+           } 
+         }
+         Stage('compile')
+         {
+          steps{
+            sh 'javac Hello.java'
+          }
+        }
+       Stage('execute')
+       {
+        steps{
+           sh 'java hello'
+         }
+       }
+  }
+}
+
